@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://urutaudoom.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://urutaudoom.com/links/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://urutaudoom.com/links/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://urutaudoom.com/links/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://urutaudoom.com/links/?lang=es"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
