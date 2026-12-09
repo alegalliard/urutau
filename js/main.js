@@ -11,9 +11,17 @@
   }, { passive: true });
 
   // Mantém o foco visível quando a navegação fixa cobre o elemento.
+  // Só age na navegação por teclado (:focus-visible) e ignora o <main>:
+  // como ele tem tabindex="-1", um clique em qualquer texto o focava e a
+  // página rolava de volta para o topo.
+  function isKeyboardFocus(el) {
+    try { return el.matches(":focus-visible"); } catch (e) { return true; }
+  }
+
   document.addEventListener("focusin", function (event) {
     var target = event.target;
     if (!nav || nav.contains(target) || target.closest(".skip-link")) return;
+    if (target.id === "main-content" || !isKeyboardFocus(target)) return;
     var bounds = target.getBoundingClientRect();
     var safeTop = nav.getBoundingClientRect().bottom + 12;
     if (bounds.top < safeTop) {
