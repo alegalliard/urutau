@@ -23,6 +23,9 @@
       social: "Follow the band", socialDescription: "Follow the band's social media to keep up with the latest news",
       contact: "Contact", contactDescription: "For shows, interviews or partnerships:",
       press: "In the press", review: "Whiplash review (Portuguese) - by Marcelo Rissi",
+      interviewPaim: "Interview on Alessandra Paim's blog (Portuguese)",
+      reviewColeciona: "Coleciona Rock review (Portuguese) - by Reinaldo Hilário",
+      reviewLuciferRex: "Lucifer Rex review (Portuguese) - by Alan Luvarth",
       partners: "Partners", partnersDescription: "Labels, stores and channels supporting the Brazilian underground",
       back: "← Back to the website", credit: "Website by Ale Souza -",
       newTab: "(opens in a new tab)"
@@ -42,6 +45,9 @@
       social: "Sigue a la banda", socialDescription: "Sigue las redes sociales de la banda para estar al tanto de las novedades",
       contact: "Contacto", contactDescription: "Para shows, entrevistas o colaboraciones:",
       press: "En la prensa", review: "Reseña en Whiplash (en portugués) - por Marcelo Rissi",
+      interviewPaim: "Entrevista en el blog de Alessandra Paim (en portugués)",
+      reviewColeciona: "Reseña en Coleciona Rock (en portugués) - por Reinaldo Hilário",
+      reviewLuciferRex: "Reseña en Lucifer Rex (en portugués) - por Alan Luvarth",
       partners: "Socios", partnersDescription: "Sellos, tiendas y canales que apoyan el underground brasileño",
       back: "← Volver al sitio", credit: "Sitio web creado por Ale Souza -",
       newTab: "(se abre en una pestaña nueva)"
