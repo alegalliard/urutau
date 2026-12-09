@@ -117,9 +117,10 @@ escrita no texto da seção: troque lá também.
 Depois de qualquer troca, teste pagando R$ 1 pelo QR Code e pelo Copia e
 Cola em pelo menos um app de banco.
 
-Quem está fora do Brasil é levado ao Bandcamp. Nunca coloque um e-mail
-pessoal no site: se a banda tiver um link PayPal.Me, ele pode entrar no
-lugar ou ao lado do botão do Bandcamp.
+Para quem está fora do Brasil há dois botões: "Doar pelo PayPal" (link
+de doação com o ID de comerciante `5MJ3335VFDUYQ`, em reais) e o
+Bandcamp. Nunca coloque um e-mail pessoal no site: o link do PayPal usa
+só o ID de comerciante.
 
 ## Como ver o site no seu computador
 
