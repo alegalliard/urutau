@@ -23,12 +23,24 @@
 
 const SHOWS = [
   {
+    data: "2026-12-20",
+    evento: "Festival de Bandas Autorais",
+    cidade: "São Paulo - SP",
+    local: "Rua Coronel Joviniano Brandão, 558",
+    bairro: "Mooca",
+    ingresso: "",
+    video: "",
+    flyer: "/assets/flyers/2026-12-20-festival-bandas-autorais.jpg",
+    observacao: "Entrada free · das 11h às 21h · com Le Passagem, Mestruction e Ancestor",
+    maps: "https://www.google.com/maps/search/?api=1&query=Rua+Coronel+Joviniano+Brand%C3%A3o%2C+558+-+Mooca%2C+S%C3%A3o+Paulo+-+SP"
+  },
+  {
     data: "2026-11-01",
     evento: "Selene Sabbath II",
     cidade: "São Paulo - SP",
     local: "Sodom Bar",
     bairro: "Centro histórico",
-    ingresso: "https://wa.me/5511977862169?text=Ol%C3%A1%2C%20estou%20vindo%20pelo%20site%20da%20Urutau%2C%20gostaria%20de%20pegar%20um%20ingresso%20para%20o%20evento%20Selene%20Sabbath%2C%20do%20dia%2001%20de%20novembro",
+    ingresso: "",
     video: "",
     flyer: "https://shows.undershows.com.br/artist/urutau/",
     observacao: "Selene Sabbath II · Rua Dr. Falcão Filho, 87 · a partir das 16h · com Prophetic Age, Evil Sense e Língua Sacra",
