@@ -40,10 +40,10 @@ O site já sai com o básico bem-feito:
   o Google penaliza isso) e `loading="lazy"` nas que não aparecem
   na primeira tela
 
-**Sobre o domínio:** o site já está configurado com `urutaudoom.com.br`
-como endereço oficial (canonical, og:url, JSON-LD etc). Como vocês
-registraram os dois — `.com.br` e `.com` — configure o `.com` pra
-redirecionar (301) pro `.com.br` no painel do registrador/hospedagem.
+**Sobre o domínio:** o site já está configurado com `urutaudoom.com`
+como endereço oficial (CNAME, canonical, og:url, JSON-LD, sitemap etc).
+Como vocês registraram os dois — `.com` e `.com.br` — configure o `.com.br`
+pra redirecionar (301) pro `.com` no painel do registrador/hospedagem.
 Isso evita que o Google trate os dois como sites duplicados e mantém
 toda a força de SEO concentrada num endereço só.
 
@@ -92,7 +92,7 @@ A forma mais simples, sem precisar saber programação:
 **Netlify Drop** — acesse https://app.netlify.com/drop e arraste a pasta
 inteira do site pra lá. Em segundos você recebe um link público. Depois,
 em "Domain settings" do próprio Netlify, dá pra conectar o
-`urutaudoom.com.br` que vocês já registraram (o Netlify mostra os
+`urutaudoom.com` que vocês já registraram (o Netlify mostra os
 registros DNS que você precisa apontar no painel do registrador do
 domínio).
 
@@ -103,7 +103,7 @@ repositório e depois configure o domínio customizado do mesmo jeito
 
 Qualquer uma dessas opções é gratuita e não exige banco de dados nem
 backend — é exatamente o que esse site precisa. Lembre de configurar o
-`urutaudoom.com` pra redirecionar pro `.com.br` (mencionado na seção de
+`urutaudoom.com.br` pra redirecionar pro `.com` (mencionado na seção de
 SEO acima), senão os dois domínios vão abrir o mesmo site sem redirecionar
 um pro outro.
 
