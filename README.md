@@ -47,6 +47,37 @@ pra redirecionar (301) pro `.com` no painel do registrador/hospedagem.
 Isso evita que o Google trate os dois como sites duplicados e mantém
 toda a força de SEO concentrada num endereço só.
 
+### Como fazer o `.com.br` redirecionar pro `.com`
+
+O GitHub Pages aceita só um domínio próprio por repositório, então o
+`.com.br` precisa de um lugar próprio pra redirecionar. Duas opções:
+
+**Opção A — Cloudflare (recomendada, redirecionamento 301 de verdade)**
+1. Crie uma conta grátis no Cloudflare e adicione o site `urutaudoom.com.br`.
+2. No Registro.br, troque os servidores DNS do `.com.br` pelos dois
+   que o Cloudflare mostrar.
+3. No Cloudflare, em DNS, crie um registro `A` para `@` apontando pra
+   `192.0.2.1` e um `CNAME` para `www` apontando pra `urutaudoom.com.br`,
+   os dois com a nuvem laranja (proxy) ligada.
+4. Em Rules → Redirect Rules, crie uma regra "todas as requisições" com
+   redirecionamento dinâmico 301 para
+   `concat("https://urutaudoom.com", http.request.uri.path)` e marque
+   "preservar query string".
+
+**Opção B — segundo repositório no GitHub Pages (sem mexer em DNS de terceiros)**
+1. Crie um repositório novo (ex.: `urutaudoom-redirect`) com os arquivos
+   da pasta `urutaudoom-redirect/` deste repo (`index.html`, `404.html` e
+   `CNAME`).
+2. Ative o GitHub Pages nele; o domínio `urutaudoom.com.br` já vem do `CNAME`.
+3. No Registro.br, no DNS do `.com.br`, crie quatro registros `A` para o
+   domínio raiz: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`
+   e `185.199.111.153`, e um `CNAME` de `www` para `alegalliard.github.io`.
+4. Depois que o certificado sair, marque "Enforce HTTPS" nas configurações
+   do Pages.
+
+Essa opção redireciona pelo navegador (não é um 301 de servidor), mas a
+página tem `noindex` e `canonical` pro `.com`, o que já basta pro Google.
+
 Fora isso, SEO de banda depende muito de fatores fora do site em si:
 ter o perfil no Google (Google Business/Google Artist), backlinks de
 sites de música e do próprio selo, e as plataformas de streaming
