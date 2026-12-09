@@ -96,6 +96,7 @@
     <a href="#shows">Agenda</a>
     <a href="/links/?lang=es">Links</a>
     <a href="#contacto">Contacto y redes</a>
+    <a href="#apoya">Apoya</a>
     <span class="nav__langs" role="group" aria-label="Seleccionar idioma">
       <a href="/" hreflang="pt-BR" aria-label="Portugués">🇧🇷</a>
       <a href="/en/" hreflang="en" aria-label="Inglés">🇺🇸</a>
@@ -511,6 +512,75 @@
   </div>
 </section>
 
+<!-- APOYA -->
+<section class="section" id="apoya" aria-labelledby="apoyaTitulo">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Apoya</span>
+      <h2 class="section__title" id="apoyaTitulo">Alimenta al urutau</h2>
+    </div>
+
+    <div class="apoio">
+      <div class="apoio__intro reveal">
+        <p class="apoio__lede">Ürütaü es una banda independiente: la grabación, el prensado, los viajes y los ensayos salen de nuestro bolsillo.</p>
+        <p>Si nuestra música te atrapó, cualquier monto ayuda a mantener a la banda en la ruta y a sacar el próximo disco de la oscuridad.</p>
+        <div class="apoio__exterior apoio__exterior--destaque">
+          <h3 class="apoio__subtitle">Apoya desde cualquier país</h3>
+          <p>¿Fuera de Brasil? Compra el EP <em lang="pt-BR">Transmutação</em> en Bandcamp. Puedes pagar más que el precio indicado, y la mayor parte del dinero va para la banda.</p>
+          <div class="btn-row">
+            <a class="btn btn--solid" href="https://urutaudoom.bandcamp.com/album/transmuta-o" target="_blank" rel="noopener" data-cta="bandcamp" data-cta-local="apoie">Apoyar en Bandcamp<span class="sr-only"> (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="apoio__card reveal" id="apoioPix" data-pix-chave="urutaudoom@gmail.com" data-pix-nome="Jose Luiz da Silva Pinto" data-pix-cidade="Suzano">
+        <h3 class="apoio__subtitle">¿En Brasil? Apoya con Pix</h3>
+        <p class="apoio__dica apoio__dica--topo">Pix es el sistema de pagos instantáneos de Brasil, disponible en cualquier app de banco brasileño.</p>
+
+        <fieldset class="apoio__valores">
+          <legend>Elige un monto</legend>
+          <div class="apoio__opcoes">
+            <input class="apoio__radio" type="radio" name="apoioValor" id="apoioValorLivre" value="" checked>
+            <label for="apoioValorLivre">Libre</label>
+            <input class="apoio__radio" type="radio" name="apoioValor" id="apoioValor5" value="5.00">
+            <label for="apoioValor5">R$ 5</label>
+            <input class="apoio__radio" type="radio" name="apoioValor" id="apoioValor10" value="10.00">
+            <label for="apoioValor10">R$ 10</label>
+            <input class="apoio__radio" type="radio" name="apoioValor" id="apoioValor25" value="25.00">
+            <label for="apoioValor25">R$ 25</label>
+          </div>
+          <div class="apoio__outro">
+            <label for="apoioOutroValor">Otro monto, en reales brasileños (R$)</label>
+            <input type="text" id="apoioOutroValor" inputmode="decimal" autocomplete="off" placeholder="ej.: 15,00" aria-describedby="apoioOutroErro">
+            <p class="apoio__erro" id="apoioOutroErro"></p>
+          </div>
+        </fieldset>
+
+        <figure class="apoio__qr">
+          <div class="apoio__qr-code" id="apoioQr"></div>
+          <figcaption id="apoioQrLegenda">Monto libre: escribes el monto en la app del banco.</figcaption>
+        </figure>
+
+        <p class="apoio__chave">Clave Pix (correo): <strong>urutaudoom@gmail.com</strong></p>
+        <p class="apoio__dica">¿En el celular? Copia el código y pégalo en la opción “Pix Copia e Cola” de la app de tu banco.</p>
+
+        <div class="btn-row apoio__acoes">
+          <button type="button" class="btn btn--solid" id="apoioCopiarCodigo" disabled>Copiar código Pix</button>
+          <button type="button" class="btn btn--ghost" id="apoioCopiarChave">Copiar clave Pix</button>
+        </div>
+        <p class="apoio__aviso" id="apoioAviso" role="status" aria-atomic="true"></p>
+
+        <details class="apoio__codigo">
+          <summary>Ver el código Pix Copia e Cola</summary>
+          <label class="sr-only" for="apoioCodigoTexto">Código Pix Copia e Cola</label>
+          <textarea id="apoioCodigoTexto" readonly rows="4" spellcheck="false"></textarea>
+        </details>
+        <noscript><p class="apoio__dica">Activa JavaScript para ver el código QR, o envía un Pix a la clave de arriba.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -523,5 +593,7 @@
 <script src="../data/shows.js"></script>
 <script src="../js/main.js"></script>
 <script src="../js/player.js"></script>
+<script src="../js/vendor/qrcode-generator.js"></script>
+<script src="../js/apoio.js"></script>
 </body>
 </html>

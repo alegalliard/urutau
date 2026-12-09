@@ -1143,6 +1143,181 @@
 .linkhub__list--compact .linkhub__item { margin-bottom: 0; }
 .linkhub__list--compact .linkhub__item a { padding: 0.85rem 1rem; font-size: 1rem; }
 
+/* -------------------- apoie (Pix) --------------------
+   Escrito mobile-first: base para telas pequenas, ajustes com min-width. */
+.apoio {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.apoio__intro p { color: var(--ink-dim); margin: 0 0 1.15em; }
+.apoio__lede {
+  font-family: var(--f-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  line-height: 1.4;
+}
+.apoio__intro .apoio__lede { color: var(--ink); }
+.apoio__subtitle {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1.1rem;
+}
+.apoio__exterior {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.apoio__exterior .btn-row { margin-top: 0.4rem; }
+/* em en/ e es/ o apoio internacional vem primeiro e em destaque */
+.apoio__exterior--destaque {
+  margin: 0 0 2rem;
+  padding: 1.4rem;
+  border: 1px solid var(--brass-dim);
+  background: var(--panel);
+}
+.apoio__exterior--destaque p:last-of-type { margin-bottom: 0; }
+
+.apoio__card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  max-width: 34rem;
+  width: 100%;
+  justify-self: center;
+}
+.apoio__valores { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+.apoio__valores legend {
+  padding: 0;
+  margin-bottom: 0.7rem;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.apoio__opcoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+/* o rádio fica invisível, mas continua focável e lido pelo leitor de tela */
+.apoio__radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.apoio__radio + label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5em 0.3em;
+  border: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.apoio__radio + label:hover { border-color: var(--brass); }
+.apoio__radio:checked + label {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--void);
+}
+.apoio__radio:focus-visible + label {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--void);
+}
+.apoio__outro { margin-top: 1rem; }
+.apoio__outro label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+}
+.apoio__outro input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55em 0.8em;
+  background: var(--void);
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 1rem;
+}
+.apoio__outro input::placeholder { color: var(--ink-faint); opacity: 1; }
+.apoio__outro input[aria-invalid="true"] { border-color: var(--blood-bright); }
+.apoio__erro { margin: 0.4rem 0 0; padding-left: 0.6rem; border-left: 3px solid var(--blood-bright); font-size: 0.95rem; color: var(--ink); }
+.apoio__erro:empty { display: none; }
+
+.apoio__qr { margin: 0 auto 1.2rem; max-width: 18rem; text-align: center; }
+.apoio__qr-code svg { display: block; width: 100%; height: auto; }
+.apoio__qr-fundo { fill: #fff; }
+.apoio__qr-modulos { fill: var(--void); }
+.apoio__qr figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--ink-dim); }
+
+.apoio__chave { margin: 0 0 0.4rem; color: var(--ink-dim); overflow-wrap: anywhere; }
+.apoio__chave strong { color: var(--ink); font-weight: 500; }
+.apoio__dica { margin: 0; font-size: 0.95rem; color: var(--ink-faint); }
+.apoio__dica--topo { margin: -0.4rem 0 1.4rem; }
+.apoio__acoes .btn { cursor: pointer; flex: 1 1 12rem; justify-content: center; min-height: 44px; }
+.apoio__acoes .btn--ghost { background: transparent; }
+.apoio__acoes .btn--ghost:hover { background: var(--panel-raised); }
+.apoio__acoes .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.apoio__aviso { margin: 0.8rem 0 0; min-height: 1.65em; color: var(--brass); font-size: 0.95rem; }
+.apoio__codigo { margin-top: 0.8rem; }
+.apoio__codigo summary {
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.apoio__codigo summary:hover { color: var(--brass); }
+.apoio__codigo textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.7rem;
+  padding: 0.6em;
+  background: var(--void);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  word-break: break-all;
+  resize: vertical;
+}
+
+/* com o link "Apoie" a navegação ficou mais longa: em telas médias,
+   aproxima os itens para não quebrar em duas linhas */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .nav__links { gap: 0.85rem; letter-spacing: 0.08em; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .nav__links a, .nav__langs { white-space: nowrap; }
+}
+
+@media (min-width: 861px) {
+  .apoio { grid-template-columns: 1fr minmax(0, 30rem); }
+  .apoio__card { justify-self: end; }
+}
+
+@media (forced-colors: active) {
+  .apoio__radio:checked + label { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  /* o QR Code precisa manter preto no branco para ser lido */
+  .apoio__qr-code svg { forced-color-adjust: none; }
+}
+
 /* Foco de teclado: contorno externo sem alterar o tamanho dos controles. */
 :is(a, button, summary, audio, video, input, select, textarea, iframe):focus-visible {
   outline: 3px solid var(--brass);

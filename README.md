@@ -8,6 +8,8 @@ Site estático, sem banco de dados. Só HTML, CSS e JavaScript puro.
 index.html          -> a página inteira (todas as seções)
 css/style.css        -> todo o visual do site
 js/main.js            -> menu mobile, animações de scroll e a lógica da agenda
+js/apoio.js            -> seção "Apoie": código Pix, QR Code e botões de copiar
+js/vendor/             -> qrcode-generator (MIT), usada só para desenhar o QR Code
 data/shows.js          -> ONDE VOCÊ MEXE PRA ATUALIZAR A AGENDA DE SHOWS
 assets/                -> logo, foto da banda e ilustração do EP
 ```
@@ -97,6 +99,27 @@ Fica logo depois do topo. Tem o videoclipe (YouTube) e, ao lado, o
 player do Spotify (PT) ou o player do Bandcamp com botão de compra
 (EN/ES). Pra trocar o player do Spotify de "artista" pra um álbum, troque
 a URL do iframe de `embed/artist/ID` pra `embed/album/ID`.
+
+## Seção "Apoie" (Pix)
+
+Fica no fim da página (`#apoie`, `en/#support`, `es/#apoya`). O QR Code e
+o código Pix Copia e Cola são gerados no navegador, sem servidor, no
+padrão BR Code do Banco Central. Os valores rápidos são Livre, R$ 5, 10
+e 25, e a pessoa pode digitar outro valor.
+
+Pra trocar a chave, o nome ou a cidade do recebedor, edite os atributos
+`data-pix-chave`, `data-pix-nome` e `data-pix-cidade` do elemento
+`#apoioPix` nos três HTML (`index.html`, `en/index.html` e
+`es/index.html`). Nome e cidade vão sem acento (o script remove) e são
+cortados em 25 e 15 letras, como pede o padrão. A chave também aparece
+escrita no texto da seção: troque lá também.
+
+Depois de qualquer troca, teste pagando R$ 1 pelo QR Code e pelo Copia e
+Cola em pelo menos um app de banco.
+
+Quem está fora do Brasil é levado ao Bandcamp. Nunca coloque um e-mail
+pessoal no site: se a banda tiver um link PayPal.Me, ele pode entrar no
+lugar ou ao lado do botão do Bandcamp.
 
 ## Como ver o site no seu computador
 
