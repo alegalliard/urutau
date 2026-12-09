@@ -106,3 +106,16 @@ backend — é exatamente o que esse site precisa. Lembre de configurar o
 `urutaudoom.com` pra redirecionar pro `.com.br` (mencionado na seção de
 SEO acima), senão os dois domínios vão abrir o mesmo site sem redirecionar
 um pro outro.
+
+## Imagens otimizadas
+
+A foto da banda, o fundo do hero e o logo são servidos em WebP, em
+vários tamanhos (`srcset`), com JPEG/PNG como fallback pra navegadores
+antigos. Os arquivos originais (`banda.jpg`, `ilustracao-hero.jpg`,
+`logo.png`) ficam em `assets/` como matriz; o `logo.png` ainda é usado
+no favicon e nos dados estruturados.
+
+Se trocar alguma dessas imagens, gere de novo as versões
+`-480`, `-800`, `-1200` (banda), `-1200`, `-1600`, `-2400` (hero) e
+`-160`, `-320`, `-640`, `-1120` (logo), em `.webp` e no formato
+original, mantendo os mesmos nomes.
