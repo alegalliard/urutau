@@ -1068,6 +1068,81 @@
   color: var(--ink-faint);
 }
 
+/* Seletor de idioma da página de links */
+.linkhub__langs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+}
+.linkhub__langs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-bottom: 1px solid transparent;
+}
+.linkhub__langs a:hover { color: var(--brass); }
+.linkhub__langs a[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--brass);
+}
+
+/* Link em destaque (ex.: Spotify) */
+.linkhub__item--featured {
+  border-color: var(--brass-dim);
+  border-left: 3px solid var(--blood-bright);
+  background: var(--panel-raised);
+}
+.linkhub__item--featured a { font-size: 1.2rem; font-weight: 600; }
+
+/* Próximo show */
+.linkhub__next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--brass-dim);
+  border-left: 3px solid var(--blood-bright);
+  background: var(--panel-raised);
+  color: var(--ink);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.linkhub__next-date {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.linkhub__next-name { font-family: var(--f-display); font-size: 1.25rem; font-weight: 600; }
+.linkhub__next-place { color: var(--ink-dim); }
+.linkhub__next-more {
+  margin-top: 0.4rem;
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.linkhub__next-more .arrow { color: var(--brass); }
+.linkhub__next:hover { border-color: var(--brass); }
+.linkhub__next:hover .linkhub__next-more { color: var(--brass); }
+
+/* Lista compacta (redes sociais): grade que se ajusta à largura */
+.linkhub__list--compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.7rem;
+}
+.linkhub__list--compact .linkhub__item { margin-bottom: 0; }
+.linkhub__list--compact .linkhub__item a { padding: 0.85rem 1rem; font-size: 1rem; }
+
 /* Foco de teclado: contorno externo sem alterar o tamanho dos controles. */
 :is(a, button, summary, audio, video, input, select, textarea, iframe):focus-visible {
   outline: 3px solid var(--brass);
