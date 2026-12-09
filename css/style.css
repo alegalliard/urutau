@@ -211,6 +211,8 @@
   .hero {
     position: relative;
     min-height: 100svh;
+    /* espaço da navegação fixa (topo) e do indicador "Role" (base) */
+    padding: 5.5rem 0 8rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -341,6 +343,9 @@
     border-bottom: 1px solid var(--line);
   }
   .section--panel { background: var(--panel); }
+  /* Ao clicar num link do menu, o título da seção para logo abaixo da
+     navegação fixa, sem somar o espaçamento interno da seção. */
+  main > .section[id] { scroll-margin-top: calc(0.25rem - var(--section-pad)); }
   .section__head {
     margin-bottom: clamp(2rem, 5vw, 3.5rem);
     display: flex;
@@ -878,7 +883,8 @@
     .nav__cta { order: 2; margin: 0 0 0 clamp(1rem, 2.5vw, 2.2rem); }
   }
 
-  /* botões do topo */
+  /* botões do topo: botões, aviso de lançamento e "Follow" empilhados */
+  .hero__links { flex-direction: column; }
   .hero__ctas {
     display: flex;
     flex-wrap: wrap;
