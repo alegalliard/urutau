@@ -18,7 +18,8 @@
         skip: "Skip to content", heading: "Ürütaü — Official links",
         homeLabel: "Back to the Ürütaü website",
         logoAlt: "Logo of Urutau, a Brazilian horror doom metal band from São Paulo, featuring the band’s name in stylized lettering.",
-        stores: "Labels and stores", storesDescription: "Find out where to get the Transmutação EP in Brazil.",
+        stores: "Labels and stores", storesDescription: "Buy the Transmutação EP digitally on Bandcamp. The CD is sold in Brazil only.",
+        bandcampStore: "Bandcamp: Transmutação (digital album)",
         partners: "Partners", partnersDescription: "Support the Brazilian underground through our editorial partners",
         social: "The band's social media", socialDescription: "Follow the band's social media to keep up with the latest news",
         socialLabel: "{network} profile of the band Urutau",
@@ -32,7 +33,8 @@
         skip: "Saltar al contenido", heading: "Ürütaü — Enlaces oficiales",
         homeLabel: "Volver al sitio web de Ürütaü",
         logoAlt: "Logotipo de Urutau, banda brasileña de horror doom metal de São Paulo, con el nombre de la banda en letras estilizadas.",
-        stores: "Sellos y tiendas", storesDescription: "Descubre dónde encontrar el EP Transmutação en Brasil.",
+        stores: "Sellos y tiendas", storesDescription: "Compra el EP Transmutação en digital en Bandcamp. El CD se vende solo en Brasil.",
+        bandcampStore: "Bandcamp: Transmutação (álbum digital)",
         partners: "Socios", partnersDescription: "Apoya al underground brasileño a través de nuestros socios editoriales",
         social: "Redes sociales de la banda", socialDescription: "Sigue las redes sociales de la banda para estar al tanto de las novedades",
         socialLabel: "{network} de la banda Urutau",
@@ -60,9 +62,25 @@
     document.querySelectorAll("[data-home-link]").forEach(function (link) {
       link.setAttribute("href", "/" + language + "/");
     });
+    // Itens só pra inglês/espanhol (ex.: compra digital no Bandcamp).
+    document.querySelectorAll("[data-only-lang]").forEach(function (item) {
+      item.hidden = item.dataset.onlyLang.split(" ").indexOf(language) === -1;
+    });
     var locale = document.querySelector('meta[property="og:locale"]');
     if (locale) locale.content = language === "en" ? "en_US" : "es_ES";
   }
 
   applyLanguage();
+
+  /* Analytics: cliques nos links externos da página (evento "cta_click"). */
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest('a[href^="http"]');
+    if (!link || typeof window.gtag !== "function") return;
+    window.gtag("event", "cta_click", {
+      cta_destino: link.dataset.cta || link.dataset.network || link.hostname,
+      cta_local: "links",
+      idioma: document.documentElement.lang,
+      link_url: link.href
+    });
+  });
 })();

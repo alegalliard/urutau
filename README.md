@@ -61,23 +61,42 @@ inteiro nas plataformas, é só:
 2. Adicionar os links de Bandcamp/plataformas nos botões (`btn-row`)
 3. Tirar a nota sobre "Canto da Morte" já disponível, se quiser
 
-## Onde comprar o CD
+## Onde comprar o CD e o álbum digital
 
-Dentro da seção de discografia no `index.html`, tem um bloco
-`<div class="vendas">` com a lista de selos. Por enquanto eles estão
-sem link (bordas tracejadas, "em breve"). Assim que a Impaled Records
-(ou qualquer outra distribuidora) tiver o link direto do produto, troque
-o `<li>` correspondente por um link — tem um comentário no próprio
-código mostrando exatamente como fazer isso. Pode adicionar quantos
-selos quiser na lista.
+Em português, a seção de discografia tem o bloco `<div class="vendas">`
+com as lojas que vendem o CD (só no Brasil). Pra incluir uma loja, copie
+um `<li>` da lista e troque nome e link.
+
+Em inglês e espanhol, o bloco `vendas vendas--bandcamp` coloca a compra
+digital no Bandcamp em primeiro lugar e deixa as lojas do CD dentro de
+um `<details>` ("CD: available in Brazil only"). Lembre de replicar
+mudanças de lojas nas três versões.
+
+## Botões de ação (Spotify, YouTube, Bandcamp)
+
+- **Menu:** botão fixo `nav__cta` ("Ouvir" → Spotify em PT; "Buy" /
+  "Comprar" → Bandcamp em EN/ES).
+- **Topo:** `hero__ctas`. PT: Spotify + clipe no YouTube. EN/ES:
+  Bandcamp + Spotify.
+- **Fim da prévia:** quando uma prévia de 40 s termina, aparece o botão
+  `#previewCta` (Spotify em PT, Bandcamp em EN/ES). O texto vem do
+  `js/player.js`.
+- **Analytics:** todo link com `data-cta="destino"` e
+  `data-cta-local="lugar"` envia o evento `cta_click` ao Google
+  Analytics (código em `js/main.js`). Pra ver `cta_destino`, `cta_local`
+  e `idioma` nos relatórios, cadastre-os como dimensões personalizadas
+  no GA4 (Administrador → Definições personalizadas).
+
+Links usados: Spotify da artista, `https://urutaudoom.bandcamp.com/album/transmuta-o`
+e YouTube `https://www.youtube.com/@Urutau-doom?sub_confirmation=1`
+(abre direto a confirmação de inscrição).
 
 ## Seção "Ouça e assista"
 
-Tem um player do videoclipe (YouTube) e um player embutido do Spotify
-logo depois da discografia. Quando o EP inteiro sair, dá pra trocar o
-player do Spotify de "artista" pra um álbum específico — é só trocar
-a URL do iframe de `embed/artist/ID` pra `embed/album/ID` (o ID novo
-aparece na URL do álbum quando ele existir no Spotify).
+Fica logo depois do topo. Tem o videoclipe (YouTube) e, ao lado, o
+player do Spotify (PT) ou o player do Bandcamp com botão de compra
+(EN/ES). Pra trocar o player do Spotify de "artista" pra um álbum, troque
+a URL do iframe de `embed/artist/ID` pra `embed/album/ID`.
 
 ## Como ver o site no seu computador
 

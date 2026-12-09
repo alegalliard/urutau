@@ -41,7 +41,7 @@
 <link rel="icon" href="../assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://open.spotify.com">
+<link rel="preconnect" href="https://bandcamp.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
@@ -76,7 +76,8 @@
     "https://www.youtube.com/@Urutau-doom",
     "https://www.tiktok.com/@urutau.doom",
     "https://open.spotify.com/artist/2QtIRcPDaR8o3oqRsnA0KX",
-    "https://www.facebook.com/Urutau.Doom"
+    "https://www.facebook.com/Urutau.Doom",
+    "https://urutaudoom.bandcamp.com"
   ]
 }
 </script>
@@ -86,11 +87,12 @@
 
 <nav class="nav" id="nav">
   <div class="nav__mark"><picture><source type="image/webp" srcset="../assets/logo-160.webp 160w, ../assets/logo-320.webp 320w" sizes="53px"><img src="../assets/logo-160.png" srcset="../assets/logo-160.png 160w, ../assets/logo-320.png 320w" sizes="53px" alt="Logotipo de Urutau, banda brasileña de horror doom metal de São Paulo, con el nombre de la banda en letras estilizadas." width="140" height="80"></picture></div>
+  <a class="btn btn--solid nav__cta" href="https://urutaudoom.bandcamp.com/album/transmuta-o" target="_blank" rel="noopener" data-cta="bandcamp" data-cta-local="menu">Comprar<span class="sr-only"> Transmutação en Bandcamp (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
   <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menú</button>
   <div class="nav__links" id="navLinks">
+    <a href="#escucha">Escucha</a>
     <a href="#acerca">Acerca de</a>
     <a href="#discografia">Discografía</a>
-    <a href="#escucha">Escucha</a>
     <a href="#shows">Agenda</a>
     <a href="/links/?lang=es">Links</a>
     <a href="#contacto">Contacto y redes</a>
@@ -112,7 +114,10 @@
     <picture><source type="image/webp" srcset="../assets/logo-320.webp 320w, ../assets/logo-640.webp 640w, ../assets/logo-1120.webp 1120w" sizes="min(78vw, 560px)"><img class="hero__logo" src="../assets/logo-640.png" srcset="../assets/logo-320.png 320w, ../assets/logo-640.png 640w, ../assets/logo-1120.png 1120w" sizes="min(78vw, 560px)" alt="" width="2424" height="1390" role="presentation"></picture>
     <p class="hero__tagline">Horror doom metal · São Paulo</p>
     <div class="hero__links">
-
+      <div class="hero__ctas" role="group" aria-label="Comprar y escuchar">
+        <a class="btn btn--solid" href="https://urutaudoom.bandcamp.com/album/transmuta-o" target="_blank" rel="noopener" data-cta="bandcamp" data-cta-local="topo">Comprar en Bandcamp<span class="sr-only"> (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://open.spotify.com/artist/2QtIRcPDaR8o3oqRsnA0KX" target="_blank" rel="noopener" data-cta="spotify" data-cta-local="topo">Escuchar en Spotify<span class="sr-only"> (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+      </div>
       <div class="hero__bandcamp">
         <iframe scrolling="no" class="iframe-flush" src="https://bandcamp.com/band_follow_button_classic/1407030763" title="Seguir a Ürütaü en Bandcamp" loading="lazy"></iframe>
       </div>
@@ -120,6 +125,38 @@
   </div>
   <div class="hero__scroll"><span>Baja</span><span class="hero__scroll-line"></span></div>
 </header>
+
+<!-- OUÇA -->
+<section class="section section--panel" id="escucha">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Escucha y mira</span>
+      <h2 class="section__title">Canto da Morte</h2>
+    </div>
+
+    <div class="ouca">
+      <div class="player-card reveal">
+        <div class="player-card__head">
+          <span class="player-card__label">Videoclip</span>
+          <a class="player-card__link" href="https://www.youtube.com/@Urutau-doom?sub_confirmation=1" target="_blank" rel="noopener" data-cta="youtube-inscricao" data-cta-local="ouca">Suscríbete<span class="sr-only"> al canal de Ürütaü en YouTube (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="player-card__frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/8MShEesDxVA" title="Ürütaü — Canto da Morte (videoclip)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="player-card player-card--bandcamp reveal">
+        <div class="player-card__head">
+          <span class="player-card__label">Bandcamp</span>
+          <a class="player-card__link" href="https://urutaudoom.bandcamp.com/album/transmuta-o" target="_blank" rel="noopener" data-cta="bandcamp" data-cta-local="ouca">Comprar el EP<span class="sr-only"> Transmutação en Bandcamp (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="player-card__frame">
+          <iframe src="https://bandcamp.com/EmbeddedPlayer/album=247666826/size=large/bgcol=333333/linkcol=b6893f/tracklist=true/artwork=small/transparent=true/" title="Transmutação, de Ürütaü, en Bandcamp" loading="lazy" seamless></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- SOBRE -->
 <section class="section" id="acerca">
@@ -169,9 +206,7 @@
         <img src="../assets/ilustracao-ep.jpg" alt="Transmutação: guerrera indígena se transforma en urutaú, con otra ave detrás de ella. Ilustración de Thiago Boller." loading="lazy" width="1200" height="673">
         <br>
         <div class="disco__text">
-          <p class="disco__sub">EP debut · 7 temas · portada de Thiago Boller <br>
-            <iframe scrolling="no" style="border: 0;width: 100%;height: 33px;" src="https://bandcamp.com/band_follow_button_classic/1407030763" title="Seguir a Ürütaü en Bandcamp" loading="lazy"></iframe>
-          </p>
+          <p class="disco__sub">EP debut · 7 temas · portada de Thiago Boller</p>
           <p class="disco__desc">Grabado y producido por Sander Iguchi en Sounder Studio (Ferraz de Vasconcelos–SP), el EP combina riffs de doom metal con instrumentos autóctonos elaborados principalmente por el pueblo Kuikuro. El CD fue lanzado por <a href="https://impaledrecordsbrasil.com.br/" target="_blank" rel="noopener">Impaled Records</a> y cuenta con la participación especial de Vagner Fist de Clenched Fist.</p>
         </div>
       </div>
@@ -184,6 +219,7 @@
         <div class="preview-player" id="previewRegion" role="region" aria-labelledby="previewLabel" hidden>
           <p id="previewLabel">Adelanto de Canto da Morte</p>
           <audio id="previewPlayer" tabindex="-1" controls preload="none" aria-labelledby="previewLabel" aria-describedby="previewHelp" src="../assets/audio/urutau-canto-da-morte-preview.mp3"></audio>
+          <p class="preview-cta" id="previewCta" hidden><a class="btn btn--solid" href="https://urutaudoom.bandcamp.com/album/transmuta-o" target="_blank" rel="noopener" data-cta="bandcamp" data-cta-local="fim-da-previa"><span id="previewCtaText">Escucha el tema completo: cómpralo en Bandcamp</span><span class="sr-only"> (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a></p>
             <details class="preview-transcript" id="transcript-canto-da-morte">
               <summary>Transcripción del adelanto de Canto da Morte</summary>
               <div class="preview-transcript__lines">
@@ -356,7 +392,7 @@
         <p id="previewAnnouncement" class="sr-only" role="status" aria-atomic="true"></p>
 
         <ul class="tracklist">
-          <li><span class="num">I</span><span class="name">Canto da Morte <a class="track-video" href="https://youtu.be/8MShEesDxVA" target="_blank" rel="noopener" aria-label="Ver videoclip de Canto da Morte">ver videoclip</a></span><span class="lore">
+          <li><span class="num">I</span><span class="name">Canto da Morte <a class="track-video" href="https://youtu.be/8MShEesDxVA" target="_blank" rel="noopener" data-cta="youtube" data-cta-local="discografia" aria-label="Ver videoclip de Canto da Morte">ver videoclip</a></span><span class="lore">
             <button class="track-play" aria-controls="previewRegion" aria-expanded="false" aria-describedby="previewHelp" data-audio="../assets/audio/urutau-canto-da-morte-preview.mp3" data-transcript="transcript-canto-da-morte" data-track="I. Canto da Morte" aria-label="Escucha un adelanto de Canto da Morte">
               <span class="play-icon" aria-hidden="true"></span>
             </button>
@@ -403,52 +439,25 @@
 
 
 
-        <div class="btn-row">
-          <a class="btn" href="https://open.spotify.com/artist/2QtIRcPDaR8o3oqRsnA0KX" target="_blank" rel="noopener">Escuchar en Spotify</a>
-
-        </div>
-
-        <div class="vendas">
-          <span class="vendas__label">Dónde comprar el CD</span>
-          <ul class="vendas__list">
-            <li><a href="https://www.nyarlathotep-records.com.br/produtos/urutau-transmutacao-cd-ib1iw/" target="_blank" rel="noopener">Nyarlathotep Records</a></li>
-            <li><a href="https://masterrecords.com.br/produto/urutau-transmutacao/" target="_blank" rel="noopener">Master Records</a></li>
-            <li><a href="https://sangueundergroundrecords.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Sangue Underground Records</a></li>
-            <li><a href="https://impaledrecordsbrasil.com.br/" target="_blank" rel="noopener">Impaled Records</a> - catálogo en actualización</li>
-            <li><a href="https://undershows.com.br/produtos/urutau-transmutacao-cd/" target="_blank" rel="noopener">Undershows</a></li>
-            <li><a href="https://www.diehard.com.br/" target="_blank" rel="noopener">Die Hard</a></li>
-            <li>o a través del correo electrónico <a href="mailto:urutau.metal@gmail.com" target="_blank" rel="noopener">urutau.metal@gmail.com</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OUÇA -->
-<section class="section" id="escucha">
-  <div class="container">
-    <div class="section__head reveal">
-      <span class="eyebrow">Escucha y mira</span>
-      <h2 class="section__title">Canto da Morte</h2>
-    </div>
-
-    <div class="ouca">
-      <div class="player-card reveal">
-        <div class="player-card__head">
-          <span class="player-card__label">Videoclip</span>
-        </div>
-        <div class="player-card__frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/8MShEesDxVA" title="Ürütaü — Canto da Morte (videoclip)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-
-      <div class="player-card player-card--spotify reveal">
-        <div class="player-card__head">
-          <span class="player-card__label">Spotify</span>
-        </div>
-        <div class="player-card__frame">
-          <iframe src="https://open.spotify.com/embed/artist/2QtIRcPDaR8o3oqRsnA0KX?utm_source=generator&theme=0" title="Ürütaü en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <div class="vendas vendas--bandcamp">
+          <h3 class="vendas__label">Compra Transmutação</h3>
+          <p class="vendas__text">Álbum digital en Bandcamp: escucha ilimitada en la app gratuita de Bandcamp y descarga en MP3, FLAC y otros formatos. Paga lo que quieras a partir del precio mínimo y apoya directamente a la banda.</p>
+          <div class="btn-row">
+            <a class="btn btn--solid" href="https://urutaudoom.bandcamp.com/album/transmuta-o" target="_blank" rel="noopener" data-cta="bandcamp" data-cta-local="discografia">Comprar en Bandcamp<span class="sr-only"> (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://open.spotify.com/artist/2QtIRcPDaR8o3oqRsnA0KX" target="_blank" rel="noopener" data-cta="spotify" data-cta-local="discografia">Escuchar en Spotify<span class="sr-only"> (se abre en una pestaña nueva)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <details class="vendas__cd">
+            <summary>CD: disponible solo en Brasil</summary>
+            <ul class="vendas__list">
+              <li><a href="https://www.nyarlathotep-records.com.br/produtos/urutau-transmutacao-cd-ib1iw/" target="_blank" rel="noopener" data-cta="loja-cd" data-cta-local="discografia">Nyarlathotep Records</a></li>
+              <li><a href="https://masterrecords.com.br/produto/urutau-transmutacao/" target="_blank" rel="noopener" data-cta="loja-cd" data-cta-local="discografia">Master Records</a></li>
+              <li><a href="https://sangueundergroundrecords.lojavirtualnuvem.com.br/" target="_blank" rel="noopener" data-cta="loja-cd" data-cta-local="discografia">Sangue Underground Records</a></li>
+              <li><a href="https://impaledrecordsbrasil.com.br/" target="_blank" rel="noopener" data-cta="loja-cd" data-cta-local="discografia">Impaled Records</a> - catálogo en actualización</li>
+              <li><a href="https://undershows.com.br/produtos/urutau-transmutacao-cd/" target="_blank" rel="noopener" data-cta="loja-cd" data-cta-local="discografia">Undershows</a></li>
+              <li><a href="https://www.diehard.com.br/" target="_blank" rel="noopener" data-cta="loja-cd" data-cta-local="discografia">Die Hard</a></li>
+              <li>o a través del correo electrónico <a href="mailto:urutau.metal@gmail.com" target="_blank" rel="noopener">urutau.metal@gmail.com</a></li>
+            </ul>
+          </details>
         </div>
       </div>
     </div>
@@ -490,9 +499,9 @@
         <h2 class="eyebrow">Redes sociales</h2>
         <ul class="social">
           <li><a href="https://www.instagram.com/urutau.doom" target="_blank" rel="noopener">Instagram <span class="handle">@urutau.doom</span></a></li>
-          <li><a href="https://www.youtube.com/@Urutau-doom" target="_blank" rel="noopener">YouTube <span class="handle">@Urutau-doom</span></a></li>
+          <li><a href="https://www.youtube.com/@Urutau-doom" target="_blank" rel="noopener" data-cta="youtube" data-cta-local="redes">YouTube <span class="handle">@Urutau-doom</span></a></li>
           <li><a href="https://www.tiktok.com/@urutau.doom" target="_blank" rel="noopener">TikTok <span class="handle">@urutau.doom</span></a></li>
-          <li><a href="https://open.spotify.com/artist/2QtIRcPDaR8o3oqRsnA0KX" target="_blank" rel="noopener">Spotify <span class="handle">Ürütaü</span></a></li>
+          <li><a href="https://open.spotify.com/artist/2QtIRcPDaR8o3oqRsnA0KX" target="_blank" rel="noopener" data-cta="spotify" data-cta-local="redes">Spotify <span class="handle">Ürütaü</span></a></li>
           <li><a href="https://www.facebook.com/Urutau.Doom" target="_blank" rel="noopener">Facebook <span class="handle">Ürütaü</span></a></li>
         </ul>
       </div>

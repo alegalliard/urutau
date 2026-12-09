@@ -95,6 +95,21 @@
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+  /* ---------- Analytics: cliques nos botões de ação ----------
+     Todo link com data-cta envia o evento "cta_click" ao Google Analytics,
+     com o destino (spotify, youtube, bandcamp, loja-cd...), o lugar da
+     página (topo, menu, discografia...) e o idioma. */
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest("a[data-cta]");
+    if (!link || typeof window.gtag !== "function") return;
+    window.gtag("event", "cta_click", {
+      cta_destino: link.dataset.cta,
+      cta_local: link.dataset.ctaLocal || "",
+      idioma: document.documentElement.lang,
+      link_url: link.href
+    });
+  });
+
   /* ---------- rodapé: ano automático ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

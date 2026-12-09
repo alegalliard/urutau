@@ -7,6 +7,8 @@
   var status = document.getElementById("previewStatus");
   var region = document.getElementById("previewRegion");
   var announcement = document.getElementById("previewAnnouncement");
+  var cta = document.getElementById("previewCta");
+  var ctaText = document.getElementById("previewCtaText");
   if (!player || !buttons.length) return;
 
   var language = document.documentElement.lang.split("-")[0];
@@ -14,27 +16,36 @@
     "pt": {
       label: "Prévia de ", play: "Ouvir prévia de ", pause: "Pausar prévia de ",
       selected: "Prévia de {track} selecionada. O reprodutor está acima da lista; use o link ao lado do botão para acessar os controles.",
-      error: "Não foi possível reproduzir a prévia de {track}. Tente novamente."
+      error: "Não foi possível reproduzir a prévia de {track}. Tente novamente.",
+      cta: "Ouça {track} completa no Spotify",
+      finished: "Fim da prévia de {track}. O link para ouvir a faixa completa no Spotify está logo abaixo do reprodutor."
     },
     "en": {
       label: "Preview of ", play: "Listen to a preview of ", pause: "Pause preview of ",
       selected: "Preview of {track} selected. The player is above the list; use the link next to the button to access its controls.",
-      error: "Unable to play the preview of {track}. Please try again."
+      error: "Unable to play the preview of {track}. Please try again.",
+      cta: "Hear {track} in full: buy it on Bandcamp",
+      finished: "Preview of {track} ended. The link to hear the full track and buy it on Bandcamp is just below the player."
     },
     "es": {
       label: "Adelanto de ", play: "Escucha un adelanto de ", pause: "Pausar el adelanto de ",
       selected: "Adelanto de {track} seleccionado. El reproductor está encima de la lista; usa el enlace junto al botón para acceder a los controles.",
-      error: "No se pudo reproducir el adelanto de {track}. Inténtalo de nuevo."
+      error: "No se pudo reproducir el adelanto de {track}. Inténtalo de nuevo.",
+      cta: "Escucha {track} completa: cómprala en Bandcamp",
+      finished: "Terminó el adelanto de {track}. El enlace para escuchar el tema completo y comprarlo en Bandcamp está justo debajo del reproductor."
     }
   }[language] || {
     label: "Prévia de ", play: "Ouvir prévia de ", pause: "Pausar prévia de ",
     selected: "Prévia de {track} selecionada. O reprodutor está acima da lista; use o link ao lado do botão para acessar os controles.",
-    error: "Não foi possível reproduzir a prévia de {track}. Tente novamente."
+    error: "Não foi possível reproduzir a prévia de {track}. Tente novamente.",
+    cta: "Ouça {track} completa no Spotify",
+    finished: "Fim da prévia de {track}. O link para ouvir a faixa completa no Spotify está logo abaixo do reprodutor."
   };
   var limit = 40;
   var active = buttons[0];
   var pending = false;
   var request = 0;
+  var finished = false;
 
   function trackName(button) {
     return button.dataset.track.replace(/^[IVXLCDM]+\.\s*/, "");
@@ -69,6 +80,17 @@
       var jump = button.parentElement.querySelector(".preview-jump");
       if (jump) jump.hidden = !expanded;
     });
+  }
+
+  // Fim da prévia: mostra o link para a faixa completa (Spotify em PT,
+  // Bandcamp em EN/ES) e avisa o leitor de tela uma única vez.
+  function finish() {
+    if (finished || !cta) return;
+    finished = true;
+    var track = trackName(active);
+    if (ctaText) ctaText.textContent = text.cta.replace("{track}", track);
+    cta.hidden = false;
+    if (announcement) announcement.textContent = text.finished.replace("{track}", track);
   }
 
   function fail(button, id) {
@@ -140,6 +162,7 @@
   });
 
   player.addEventListener("play", function () {
+    finished = false;
     if (status) status.textContent = "";
     if (player.currentTime >= limit) player.currentTime = 0;
   });
@@ -155,6 +178,7 @@
     pending = false;
     syncButtons(false);
     syncVerse(true);
+    finish();
   });
   player.addEventListener("error", function () {
     if (active) fail(active, request);
@@ -165,6 +189,7 @@
       player.pause();
       if (player.currentTime > limit) player.currentTime = limit;
       syncButtons(false);
+      finish();
     }
     syncVerse(false);
   });
