@@ -910,6 +910,24 @@
     height: 373px;
   }
 
+  /* aviso de lançamento (some sozinho na data, via data-ate) */
+  .release-note {
+    margin: 0.8rem 0 0;
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .release-note[hidden] { display: none; }
+  /* no topo, fundo escuro como o da tagline, pra manter o contraste */
+  .hero__links .release-note {
+    margin: 0;
+    padding: 0.4em 0.7em;
+    background: var(--void);
+    text-align: center;
+  }
+
   /* chamada que aparece no fim da prévia */
   .preview-player .preview-cta { margin: 0.9rem 0 0.75rem; }
   .preview-cta[hidden] { display: none; }

@@ -110,6 +110,17 @@
     });
   });
 
+  /* ---------- avisos com prazo (ex.: lançamento no Spotify) ----------
+     Elementos com data-ate="AAAA-MM-DD" somem a partir dessa data. */
+  (function () {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    document.querySelectorAll("[data-ate]").forEach(function (el) {
+      var p = el.dataset.ate.split("-").map(Number);
+      if (today >= new Date(p[0], p[1] - 1, p[2])) el.hidden = true;
+    });
+  })();
+
   /* ---------- rodapé: ano automático ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

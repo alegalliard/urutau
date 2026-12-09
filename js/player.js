@@ -18,7 +18,9 @@
       selected: "Prévia de {track} selecionada. O reprodutor está acima da lista; use o link ao lado do botão para acessar os controles.",
       error: "Não foi possível reproduzir a prévia de {track}. Tente novamente.",
       cta: "Ouça {track} completa no Spotify",
-      finished: "Fim da prévia de {track}. O link para ouvir a faixa completa no Spotify está logo abaixo do reprodutor."
+      finished: "Fim da prévia de {track}. O link para ouvir a faixa completa no Spotify está logo abaixo do reprodutor.",
+      ctaSoon: "Siga a Ürütaü no Spotify: o EP completo chega em 1º de janeiro",
+      finishedSoon: "Fim da prévia de {track}. Logo abaixo do reprodutor há um link para seguir a Ürütaü no Spotify, onde o EP completo chega em 1º de janeiro."
     },
     "en": {
       label: "Preview of ", play: "Listen to a preview of ", pause: "Pause preview of ",
@@ -39,13 +41,22 @@
     selected: "Prévia de {track} selecionada. O reprodutor está acima da lista; use o link ao lado do botão para acessar os controles.",
     error: "Não foi possível reproduzir a prévia de {track}. Tente novamente.",
     cta: "Ouça {track} completa no Spotify",
-    finished: "Fim da prévia de {track}. O link para ouvir a faixa completa no Spotify está logo abaixo do reprodutor."
+    finished: "Fim da prévia de {track}. O link para ouvir a faixa completa no Spotify está logo abaixo do reprodutor.",
+    ctaSoon: "Siga a Ürütaü no Spotify: o EP completo chega em 1º de janeiro",
+    finishedSoon: "Fim da prévia de {track}. Logo abaixo do reprodutor há um link para seguir a Ürütaü no Spotify, onde o EP completo chega em 1º de janeiro."
   };
   var limit = 40;
   var active = buttons[0];
   var pending = false;
   var request = 0;
   var finished = false;
+  // Antes da data de lançamento (data-lancamento no #previewCta), a chamada
+  // convida a seguir no Spotify em vez de prometer a faixa completa.
+  var soon = false;
+  if (cta && cta.dataset.lancamento && text.ctaSoon) {
+    var parts = cta.dataset.lancamento.split("-").map(Number);
+    soon = new Date() < new Date(parts[0], parts[1] - 1, parts[2]);
+  }
 
   function trackName(button) {
     return button.dataset.track.replace(/^[IVXLCDM]+\.\s*/, "");
@@ -88,9 +99,9 @@
     if (finished || !cta) return;
     finished = true;
     var track = trackName(active);
-    if (ctaText) ctaText.textContent = text.cta.replace("{track}", track);
+    if (ctaText) ctaText.textContent = (soon ? text.ctaSoon : text.cta).replace("{track}", track);
     cta.hidden = false;
-    if (announcement) announcement.textContent = text.finished.replace("{track}", track);
+    if (announcement) announcement.textContent = (soon ? text.finishedSoon : text.finished).replace("{track}", track);
   }
 
   function fail(button, id) {
