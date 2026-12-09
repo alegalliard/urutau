@@ -35,11 +35,8 @@ const SHOWS = [
     maps: "https://maps.app.goo.gl/Jp5ogxLZzvSQtnhK9"
   },
 
-  // ATENÇÃO: as datas dos 4 shows passados abaixo são placeholders
-  // (só sabíamos os locais, não as datas exatas). Corrija pra data real
-  // de cada um — o resto do site funciona normalmente enquanto isso.
   {
-    data: "2025-09-01",
+    data: "2026-04-18",
     cidade: "Santo André - SP",
     local: "Black Bird Rock & Beer",
     bairro: "",
@@ -49,7 +46,7 @@ const SHOWS = [
     maps: ""
   },
   {
-    data: "2025-06-01",
+    data: "2025-04-29",
     cidade: "Várzea Paulista - SP",
     local: "Bar'phomet",
     bairro: "",
@@ -59,7 +56,7 @@ const SHOWS = [
     maps: ""
   },
   {
-    data: "2025-03-01",
+    data: "2025-05-24",
     cidade: "São Caetano do Sul - SP",
     local: "Necrópole Hall",
     bairro: "",
@@ -69,7 +66,7 @@ const SHOWS = [
     maps: ""
   },
   {
-    data: "2024-11-01",
+    data: "2025-01-19",
     cidade: "São Paulo - SP",
     local: "La Iglesia",
     bairro: "Pinheiros",
