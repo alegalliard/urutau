@@ -63,6 +63,14 @@ inteiro nas plataformas, é só:
 2. Adicionar os links de Bandcamp/plataformas nos botões (`btn-row`)
 3. Tirar a nota sobre "Canto da Morte" já disponível, se quiser
 
+## Página de letras do EP
+
+Fica em `ep-transmutacao/index.html` (`urutaudoom.com/ep-transmutacao/`).
+Cada faixa é uma `<section class="letra">` com âncora própria, por exemplo
+`#canto-da-morte`. A letra vai dentro de `<div class="letra__texto">`:
+cada estrofe é um `<p>` e cada quebra de verso é um `<br>`. O botão
+flutuante de voltar ao início é controlado por `js/letras.js`.
+
 ## Onde comprar o CD e o álbum digital
 
 Em português, a seção de discografia tem o bloco `<div class="vendas">`
