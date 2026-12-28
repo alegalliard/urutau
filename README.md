@@ -68,7 +68,8 @@ inteiro nas plataformas, é só:
 Fica em `ep-transmutacao/index.html` (`urutaudoom.com/ep-transmutacao/`).
 Cada faixa é uma `<section class="letra">` com âncora própria, por exemplo
 `#canto-da-morte`. A letra vai dentro de `<div class="letra__texto">`:
-cada estrofe é um `<p>` e cada quebra de verso é um `<br>`. O botão
+cada estrofe é um `<p>` e cada quebra de verso é um `<br>`. Marcações
+como "Refrão" usam `<p class="letra__marca">`. O botão
 flutuante de voltar ao início é controlado por `js/letras.js`.
 
 As versões `en/ep-transmutacao/` e `es/ep-transmutacao/` mostram a letra

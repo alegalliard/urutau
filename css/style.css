@@ -1362,6 +1362,15 @@
 .letra__texto { max-width: 36rem; font-size: 1.1rem; overflow-wrap: break-word; }
 .letra__texto p { margin: 0 0 1.5em; }
 .letra__texto p:last-child { margin-bottom: 0; }
+/* "Refrão" e outras marcações, coladas na estrofe que vem depois */
+.letra__texto .letra__marca {
+  margin-bottom: 0.3em;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
 /* en/ e es/: letra original e tradução, lado a lado em telas maiores */
 .letra__versoes { display: grid; gap: 2rem; }
 .letra__rotulo {
