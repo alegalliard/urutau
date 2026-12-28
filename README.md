@@ -74,6 +74,7 @@ flutuante de voltar ao início é controlado por `js/letras.js`.
 
 As versões `en/ep-transmutacao/` e `es/ep-transmutacao/` mostram a letra
 original e a tradução. Ao mudar uma letra, atualize as três páginas.
+O menu ("Letras") e a seção Discografia da página inicial levam até elas.
 
 ## Onde comprar o CD e o álbum digital
 

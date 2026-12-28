@@ -172,6 +172,7 @@
   }
   .nav__links a { transition: color 0.25s ease; padding: 0.3em 0; }
   .nav__links a:hover, .nav__links a:focus-visible { color: var(--brass); }
+  .nav__links a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.4em; }
   .nav__toggle { display: none; cursor: pointer; }
   
   @media (max-width: 720px) {
@@ -1298,13 +1299,16 @@
   resize: vertical;
 }
 
-/* com o link "Apoie" a navegação ficou mais longa: em telas médias,
+/* com "Letras" e "Apoie" a navegação ficou mais longa: em telas médias,
    aproxima os itens para não quebrar em duas linhas */
-@media (min-width: 721px) and (max-width: 1100px) {
+@media (min-width: 721px) and (max-width: 1240px) {
   .nav__links { gap: 0.85rem; letter-spacing: 0.08em; }
 }
-@media (min-width: 861px) and (max-width: 1100px) {
+@media (min-width: 861px) and (max-width: 1240px) {
   .nav__links a, .nav__langs { white-space: nowrap; }
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .nav__links { gap: 0.6rem; letter-spacing: 0.01em; }
 }
 
 @media (min-width: 861px) {
