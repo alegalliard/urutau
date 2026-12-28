@@ -71,6 +71,9 @@ Cada faixa é uma `<section class="letra">` com âncora própria, por exemplo
 cada estrofe é um `<p>` e cada quebra de verso é um `<br>`. O botão
 flutuante de voltar ao início é controlado por `js/letras.js`.
 
+As versões `en/ep-transmutacao/` e `es/ep-transmutacao/` mostram a letra
+original e a tradução. Ao mudar uma letra, atualize as três páginas.
+
 ## Onde comprar o CD e o álbum digital
 
 Em português, a seção de discografia tem o bloco `<div class="vendas">`

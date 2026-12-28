@@ -1362,6 +1362,17 @@
 .letra__texto { max-width: 36rem; font-size: 1.1rem; overflow-wrap: break-word; }
 .letra__texto p { margin: 0 0 1.5em; }
 .letra__texto p:last-child { margin-bottom: 0; }
+/* en/ e es/: letra original e tradução, lado a lado em telas maiores */
+.letra__versoes { display: grid; gap: 2rem; }
+.letra__rotulo {
+  margin-bottom: 0.9rem;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
 .letra__vazia { font-style: italic; color: var(--ink-faint); }
 
 .voltar-topo {
@@ -1393,6 +1404,7 @@
     align-items: start;
   }
   .letras__intro { grid-column: 1 / -1; }
+  .letra__versoes { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
   .voltar-topo { right: 2rem; bottom: 2rem; }
 }
 
